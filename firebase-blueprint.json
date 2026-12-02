@@ -1,0 +1,144 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated user profile and assistant preferences for Yuusuf AI.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase UID matching document ID."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "User display name shown in profile and drawer."
+        },
+        "email": {
+          "type": "string",
+          "description": "User email address from Google Sign-In."
+        },
+        "avatarUrl": {
+          "type": "string",
+          "description": "Optional profile avatar photo URL."
+        },
+        "preferredLanguage": {
+          "type": "string",
+          "enum": ["en", "so"],
+          "description": "UI and AI response language preference: English (en) or Somali (so)."
+        },
+        "preferredModel": {
+          "type": "string",
+          "enum": ["gpt-4o-mini", "gpt-4o"],
+          "description": "Selected vision-capable OpenAI model."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when profile was created; clients write FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when profile was updated; clients write FieldValue.serverTimestamp()."
+        }
+      },
+      "required": ["userId", "displayName", "preferredLanguage", "preferredModel", "createdAt", "updatedAt"]
+    },
+    "Conversation": {
+      "title": "Conversation",
+      "description": "A chat thread belonging to a user in Yuusuf AI.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner UID."
+        },
+        "title": {
+          "type": "string",
+          "description": "Short conversation title derived from the first message."
+        },
+        "lastMessagePreview": {
+          "type": "string",
+          "description": "Latest message preview shown in conversation history."
+        },
+        "language": {
+          "type": "string",
+          "enum": ["en", "so"],
+          "description": "Language active in this conversation."
+        },
+        "messageCount": {
+          "type": "integer",
+          "description": "Number of messages in this conversation."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last activity timestamp via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": ["userId", "title", "lastMessagePreview", "language", "messageCount", "createdAt", "updatedAt"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "A single user or assistant message inside a conversation.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner UID."
+        },
+        "role": {
+          "type": "string",
+          "enum": ["user", "assistant"],
+          "description": "Sender role in OpenAI chat."
+        },
+        "content": {
+          "type": "string",
+          "description": "Message text content."
+        },
+        "hasImage": {
+          "type": "boolean",
+          "description": "Whether this message includes an attached image."
+        },
+        "imagePreviewData": {
+          "type": "string",
+          "description": "Optional compressed JPEG base64 thumbnail of the uploaded photo."
+        },
+        "modelUsed": {
+          "type": "string",
+          "description": "Optional OpenAI model ID that generated the assistant reply."
+        },
+        "language": {
+          "type": "string",
+          "enum": ["en", "so"],
+          "description": "Language of the message."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": ["userId", "role", "content", "hasImage", "language", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user profile and preferences scoped by UID."
+    },
+    "/users/{userId}/conversations/{conversationId}": {
+      "schema": { "$ref": "#/entities/Conversation" },
+      "description": "User's conversation history threads."
+    },
+    "/users/{userId}/conversations/{conversationId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Ordered messages inside a conversation thread."
+    }
+  }
+}

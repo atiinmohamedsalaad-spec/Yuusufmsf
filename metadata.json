@@ -1,0 +1,6 @@
+{
+  "name": "Yuusuf AI",
+  "description": "A sleek dark-crimson AI assistant powered by OpenAI with Somali and English support, vision image analysis, and cloud conversation history.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
